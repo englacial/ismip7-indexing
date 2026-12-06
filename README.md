@@ -18,6 +18,31 @@ ready-made environment. See [docs/plan.md](docs/plan.md) for the plan and
 
 We are not associated with ISMIP. These are tools for publicly available data.
 
+# Quick Start
+
+If you want to see online visualizations of the ISMIP7 forcing data, start here: docs.englacial.org/ismip7-indexing
+
+The Icechunk store itself is hosted on Source Cooperative here: https://source.coop/englacial/ismip7
+
+To load data in Python using Icechunk and Xarray, start with this:
+
+```python
+import icechunk, xarray as xr
+
+storage = icechunk.s3_storage(
+    bucket="us-west-2.opendata.source.coop", prefix="englacial/ismip7/icechunk-ais",
+    region="us-west-2", anonymous=True,
+)
+repo = icechunk.Repository.open(
+    storage,
+    authorize_virtual_chunk_access=icechunk.containers_credentials(
+        {"s3://us-west-2.opendata.source.coop/ismip/": icechunk.s3_anonymous_credentials()}
+    ),
+)
+ds = xr.open_zarr(repo.readonly_session("main").store,
+                  group="CESM2-WACCM/historical/SDBN1/8000m", consolidated=False)
+```
+
 ## What is in the bucket
 
 `s3://us-west-2.opendata.source.coop/ismip/` (public, anonymous read; listing of 2026-10-31):

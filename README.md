@@ -20,7 +20,7 @@ We are not associated with ISMIP. These are tools for publicly available data.
 
 # Quick Start
 
-If you want to see online visualizations of the ISMIP7 forcing data, start here: docs.englacial.org/ismip7-indexing
+If you want to see online visualizations of the ISMIP7 forcing data, start here: https://docs.englacial.org/ismip7-indexing
 
 The Icechunk store itself is hosted on Source Cooperative here: https://source.coop/englacial/ismip7
 
